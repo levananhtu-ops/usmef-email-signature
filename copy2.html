@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copy chữ ký USMEF</title></head>
+<body style="margin:20px;background:#fff;font-family:-apple-system,Arial,sans-serif;">
+<div id="sig"><div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#122C50;">
+<img src="https://raw.githubusercontent.com/levananhtu-ops/usmef-email-signature/main/f-top.png" width="362" height="118" alt="Tu, Le Van Anh – Vietnam Country Representative, U.S. Meat Export Federation" style="display:block;width:362px;height:118px;border:0;">
+<div style="margin-top:6px;"><b style="color:#122C50;">Tu, Le Van Anh</b> – <span style="color:#ED1C24;">Vietnam Country Representative</span></div>
+<div>U.S. Meat Export Federation</div>
+<div>Tel: <a href="tel:+84859011007" style="color:#004A8F;text-decoration:none;">(+84) 85 9011 007</a> &nbsp;|&nbsp; Email: <a href="mailto:vietnam@usmef.org" style="color:#004A8F;text-decoration:none;">vietnam@usmef.org</a></div>
+<div style="color:#7C7E81;">Level 4, Dreamplex, 42 Ngo Quang Huy, Thao Dien, Thu Duc, HCM</div>
+<div><i><span style="color:#ED1C24;">★</span> Putting U.S. Meat on the World's Table</i> &nbsp;|&nbsp; <a href="https://www.usmef.org" style="color:#004A8F;text-decoration:none;">usmef.org</a></div>
+</div></div>
+<button id="b" style="margin-top:18px;padding:14px 22px;font-size:17px;font-weight:600;background:#122C50;color:#fff;border:0;border-radius:10px;">Copy chữ ký</button>
+<p id="m" style="color:#7C7E81;font-size:14px;"></p>
+<script>
+document.getElementById('b').onclick=async function(){
+  var el=document.getElementById('sig'), html=el.innerHTML, m=document.getElementById('m');
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob(['Tu, Le Van Anh - Vietnam Country Representative\nU.S. Meat Export Federation\nTel: (+84) 85 9011 007 | Email: vietnam@usmef.org\nLevel 4, Dreamplex, 42 Ngo Quang Huy, Thao Dien, Thu Duc, HCM\nPutting U.S. Meat on the World\'s Table | usmef.org'],{type:'text/plain'})})]);
+    m.textContent='Đã copy. Mở Outlook > Signature và dán vào.';
+  }catch(e){
+    var r=document.createRange(); r.selectNode(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok=document.execCommand('copy'); s.removeAllRanges();
+    m.textContent=ok?'Đã copy. Mở Outlook > Signature và dán vào.':'Chưa copy được: '+e;
+  }
+};
+</script>
+</body></html>
